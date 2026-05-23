@@ -1,3 +1,5 @@
+import pandas as pd
+
 from app.agent.state import AgentState
 from app.cache.result_store import ResultStore
 from app.embeddings.local import LocalEmbeddingService
@@ -10,7 +12,6 @@ def cache_write(state: AgentState, cache_store: QueryCacheStore, result_store: R
     if state.get('errors') or state.get('cache_hit'):
         return state
     cache_id = new_id('cache')
-    import pandas as pd
     df = pd.DataFrame(state.get('dataframe_preview') or [])
     pointer = result_store.save(cache_id, df)
     emb = LocalEmbeddingService()
