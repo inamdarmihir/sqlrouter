@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-t2sql-qdrant-edge"
+version = "0.1.0"
+description = "Local Text-to-SQL system with Qdrant semantic cache"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-q"
