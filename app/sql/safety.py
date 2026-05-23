@@ -2,9 +2,11 @@ import re
 
 DANGEROUS = [
     'insert', 'update', 'delete', 'merge', 'drop', 'alter', 'create', 'truncate',
-    'exec', 'execute', 'grant', 'revoke', 'xp_',
+    'exec', 'execute', 'grant', 'revoke',
 ]
-SAFE_SQL_PATTERN = re.compile(r"^[a-zA-Z0-9_\s\.\,\[\]\(\)\*\+\-\/<>=!\?':]+$")
+# xp_ extended stored procedures are matched as a prefix (not a whole-word boundary)
+_XP_PATTERN = re.compile(r'xp_\w+')
+SAFE_SQL_PATTERN = re.compile(r"^[a-zA-Z0-9_%\s\.\,\[\]\(\)\*\+\-\/<>=!\?':]+$")
 
 
 def _strip_strings(sql: str) -> str:
@@ -25,11 +27,13 @@ def validate_select_sql(sql: str) -> tuple[bool, str | None]:
         return False, 'Only SELECT statements are allowed'
     text = _strip_strings(core)
     for kw in DANGEROUS:
-        if re.search(rf'{kw}', text):
+        if re.search(rf'\b{kw}\b', text):
             return False, f'Dangerous keyword detected: {kw}'
-    if re.search(r'sp_\w+', text):
+    if _XP_PATTERN.search(text):
+        return False, 'Dangerous keyword detected: xp_'
+    if re.search(r'sp_\w+', text):
         return False, 'Stored procedures are not allowed'
-    if re.search(r'declare|set\s+@', text):
+    if re.search(r'declare|set\s+@', text):
         return False, 'Dynamic SQL patterns are not allowed'
     if not SAFE_SQL_PATTERN.fullmatch(core):
         return False, 'SQL contains unsupported characters'

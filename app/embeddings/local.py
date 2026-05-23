@@ -1,5 +1,4 @@
 import hashlib
-from typing import Optional
 
 from app.config import get_settings
 from app.embeddings.base import BaseEmbeddingService
@@ -8,7 +7,7 @@ from app.embeddings.base import BaseEmbeddingService
 class LocalEmbeddingService(BaseEmbeddingService):
     def __init__(self) -> None:
         self._settings = get_settings()
-        self._model: Optional[object] = None
+        self._model: object | None = None
         try:
             from sentence_transformers import SentenceTransformer
             self._model = SentenceTransformer(self._settings.embedding_model, local_files_only=True)

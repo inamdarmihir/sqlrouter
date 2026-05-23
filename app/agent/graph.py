@@ -61,3 +61,13 @@ class T2SQLGraph:
         state = cache_write(state, self.cache_store, self.result_store)
         state = final_response(state)
         return state['final_answer']
+
+_graph_instance: T2SQLGraph | None = None
+
+
+def get_graph() -> T2SQLGraph:
+    """Return the module-level singleton T2SQLGraph, creating it on first call."""
+    global _graph_instance
+    if _graph_instance is None:
+        _graph_instance = T2SQLGraph()
+    return _graph_instance
