@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.env
+storage/results/*
+!storage/results/.gitkeep
+storage/qdrant/*
+!storage/qdrant/.gitkeep

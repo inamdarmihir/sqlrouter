@@ -1,0 +1,18 @@
+business_rules:
+  - name: sales_view_mapping
+    text: "Sales queries should use COPA_REV_ACC.dbo.VW_FR_Sales_Structure. The date column is ISSUE_DATE. The primary sales metric is NET_SALES_USD."
+
+  - name: flown_revenue_mapping
+    text: "Flown revenue queries should use COPA_REV_ACC.dbo.VW_FR_flown_Structure. The date column is Booking_flight_date. The primary revenue metric is Net_revenue."
+
+  - name: forecast_mapping
+    text: "Forecast or gross-vs-prorate queries should use COPA_REV_ACC.dbo.VW_FR_Gross_vs_Prorate_Structure. The date column is Booking_flight_date. The primary metric is Net_revenue."
+
+  - name: region_lookup
+    text: "Use VW_REGION_MASTER only when descriptive region names are explicitly requested. Prefer REGION_DESC as the descriptive region column."
+
+  - name: country_lookup
+    text: "Use VW_COUNTRY_MASTER only when descriptive country names or country-code resolution is explicitly required."
+
+  - name: sqlserver_nolock
+    text: "Generated SQL Server SELECT queries should use WITH (NOLOCK) on all projected tables and views where valid."
