@@ -44,9 +44,10 @@ class SQLServerClient:
         ok, err = validate_select_sql(sql)
         if not ok:
             raise ValueError(err)
+        safe_sql = sql.strip().rstrip(';')
         start = time.perf_counter()
         if self.settings.sqlserver_mock_mode:
-            df = self._mock_execute(sql)
+            df = self._mock_execute(safe_sql)
         else:
             from sqlalchemy import create_engine, text
             from urllib.parse import quote_plus
@@ -63,6 +64,6 @@ class SQLServerClient:
             )
             engine = create_engine(f"mssql+pyodbc:///?odbc_connect={quote_plus(conn_str)}")
             with engine.connect() as conn:
-                df = pd.read_sql(text(sql), conn)
+                df = pd.read_sql(text(safe_sql), conn)
         ms = int((time.perf_counter() - start) * 1000)
         return SQLExecutionResult(dataframe=df, row_count=len(df), execution_ms=ms)

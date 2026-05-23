@@ -4,6 +4,7 @@ DANGEROUS = [
     'insert', 'update', 'delete', 'merge', 'drop', 'alter', 'create', 'truncate',
     'exec', 'execute', 'grant', 'revoke', 'xp_',
 ]
+SAFE_SQL_PATTERN = re.compile(r"^[a-zA-Z0-9_\s\.\,\[\]\(\)\*\+\-\/<>=!\?':]+$")
 
 
 def _strip_strings(sql: str) -> str:
@@ -30,4 +31,6 @@ def validate_select_sql(sql: str) -> tuple[bool, str | None]:
         return False, 'Stored procedures are not allowed'
     if re.search(r'declare|set\s+@', text):
         return False, 'Dynamic SQL patterns are not allowed'
+    if not SAFE_SQL_PATTERN.fullmatch(core):
+        return False, 'SQL contains unsupported characters'
     return True, None

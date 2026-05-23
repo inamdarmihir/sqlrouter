@@ -3,8 +3,7 @@ import sqlparse
 
 
 def normalize_sql(sql: str) -> str:
-    text = re.sub(r'/\*.*?\*/', ' ', sql, flags=re.S)
-    text = re.sub(r'--.*?$', ' ', text, flags=re.M)
+    text = sqlparse.format(sql, strip_comments=True, reindent=False)
     text = re.sub(r"N?'[^']*'", '?', text)
     text = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", '?', text)
     text = re.sub(r'\b\d+(?:\.\d+)?\b', '?', text)
