@@ -117,12 +117,15 @@ class QdrantVectorStore(BaseVectorStore):
         qfilter = None
         if filters:
             qfilter = models.Filter(must=[models.FieldCondition(key=k, match=models.MatchValue(value=v)) for k, v in filters.items()])
+        query_kwargs: dict[str, Any] = {}
+        if vector_name:
+            query_kwargs['using'] = vector_name
         response = self._client.query_points(
             collection_name=collection,
             query=vector,
-            using=vector_name,
             limit=limit,
             query_filter=qfilter,
+            **query_kwargs,
         )
         return [{'id': str(r.id), 'score': float(r.score), 'payload': r.payload or {}} for r in response.points]
 

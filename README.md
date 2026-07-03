@@ -279,8 +279,8 @@ The full suite (30 tests) passes against the local, in-memory, and real Qdrant-b
 | Embedding download failure | Set `local_files_only=False` or use hash-fallback mode |
 | Azure OpenAI 401 / 404 | Verify endpoint URL, API key, deployment name, and API version |
 | Cache false positives | Lower `SQL_CACHE_THRESHOLD` (e.g., `0.95`) |
-| `Point id ... is not a valid UUID` | Ensure `qdrant-client>=1.10`; point IDs are generated as UUIDs (see `app/utils/ids.py::new_point_id`) |
-| `QdrantClient object has no attribute 'search'` | Upgrade `qdrant-client` — newer releases require `query_points` instead of the deprecated `search` method |
+| `Point id ... is not a valid UUID` | Real Qdrant instances require point IDs to be a UUID or unsigned integer; IDs are generated as UUIDs via `app/utils/ids.py::new_point_id` |
+| `QdrantClient object has no attribute 'search'` | Upgrade to `qdrant-client>=1.10` — newer releases removed the deprecated `search` method in favor of `query_points` |
 
 ---
 
