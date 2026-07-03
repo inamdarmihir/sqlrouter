@@ -5,7 +5,7 @@ from fastapi import APIRouter
 
 from app.db.schema_reader import SchemaReader
 from app.embeddings.local import LocalEmbeddingService
-from app.utils.ids import new_id
+from app.utils.ids import new_point_id
 from app.utils.time import now_ts
 from app.vector.schema_store import SchemaStore
 from app.vector.collections import ensure_default_collections
@@ -41,7 +41,7 @@ def _run_reindex() -> int:
     points = []
     for c, v in zip(chunks, vectors):
         points.append({
-            'id': new_id('schema'),
+            'id': new_point_id(),
             'vector': v,
             'payload': {**c, 'last_indexed_at': now_ts()},
         })

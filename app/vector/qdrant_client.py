@@ -117,11 +117,14 @@ class QdrantVectorStore(BaseVectorStore):
         qfilter = None
         if filters:
             qfilter = models.Filter(must=[models.FieldCondition(key=k, match=models.MatchValue(value=v)) for k, v in filters.items()])
-        if vector_name:
-            result = self._client.search(collection_name=collection, query_vector=(vector_name, vector), limit=limit, query_filter=qfilter)
-        else:
-            result = self._client.search(collection_name=collection, query_vector=vector, limit=limit, query_filter=qfilter)
-        return [{'id': str(r.id), 'score': float(r.score), 'payload': r.payload or {}} for r in result]
+        response = self._client.query_points(
+            collection_name=collection,
+            query=vector,
+            using=vector_name,
+            limit=limit,
+            query_filter=qfilter,
+        )
+        return [{'id': str(r.id), 'score': float(r.score), 'payload': r.payload or {}} for r in response.points]
 
     def scroll(self, collection: str, filters: dict[str, Any] | None = None, limit: int = 100) -> list[dict[str, Any]]:
         if self._client is None:
