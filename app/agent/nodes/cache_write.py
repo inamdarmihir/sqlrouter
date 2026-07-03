@@ -3,7 +3,7 @@ import pandas as pd
 from app.agent.state import AgentState
 from app.cache.result_store import ResultStore
 from app.embeddings.local import LocalEmbeddingService
-from app.utils.ids import new_id
+from app.utils.ids import new_point_id
 from app.utils.time import now_ts
 from app.vector.query_cache_store import QueryCacheStore
 
@@ -11,7 +11,7 @@ from app.vector.query_cache_store import QueryCacheStore
 def cache_write(state: AgentState, cache_store: QueryCacheStore, result_store: ResultStore) -> AgentState:
     if state.get('errors') or state.get('cache_hit'):
         return state
-    cache_id = new_id('cache')
+    cache_id = new_point_id()
     df = pd.DataFrame(state.get('dataframe_preview') or [])
     pointer = result_store.save(cache_id, df)
     emb = LocalEmbeddingService()

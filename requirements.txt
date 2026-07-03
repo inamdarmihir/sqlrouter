@@ -6,7 +6,7 @@ python-dotenv
 langgraph
 langchain
 langchain-openai
-qdrant-client
+qdrant-client>=1.10
 sentence-transformers
 fastembed
 sqlalchemy
